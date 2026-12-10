@@ -93,3 +93,8 @@ img {
 .nav a:hover {
     color: #3d4f73;
 }
+
+/* Personal styling links */
+.doc-links { text-align: left; max-width: 640px; margin: 10px auto 0; padding-left: 20px; }
+.doc-links li { margin-bottom: 8px; }
+.doc-links a { color: #1b2a49; }
