@@ -20,6 +20,20 @@
     .portfolio-section[open] summary::after { content: "\2212"; }
     .portfolio-section:first-of-type { border-top: 2px solid #1b2a49; }
     .section-body { padding-bottom: 1.5rem; }
+    .year { margin-top: 2rem; display: flex; align-items: baseline; gap: .75rem; }
+    .year span { font-size: .95rem; font-weight: 400 !important; color: #3d4f73; }
+    .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 1.25rem 1.75rem; }
+    .book { display: flex; gap: 1rem; align-items: flex-start; }
+    .cover { flex: 0 0 90px; height: 135px; border-radius: 3px; overflow: hidden; background: #1b2a49; color: #f7f4ec;
+             display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px;
+             font-size: .75rem; line-height: 1.2; box-shadow: 0 3px 8px rgba(17,28,51,.25); }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover.has-img { padding: 0; }
+    .book-info h4 { font-size: 1.05rem; margin: 0 0 .1rem; }
+    .book-info .author { color: #3d4f73; font-style: italic; margin: 0 0 .35rem; font-size: .95rem; }
+    .book-info p { margin: 0; font-size: .98rem; line-height: 1.45; }
+    @media (max-width: 500px) { .shelf { grid-template-columns: 1fr; } }
+
     .piece { margin-bottom: 2.5rem; }
     .piece h3 { font-size: 1.4rem; margin-bottom: .25rem; }
     .piece .meta { color: #6c757d; font-style: italic; font-size: .95rem; margin-bottom: .75rem; }
@@ -49,7 +63,7 @@
     <div class="container">
       <div class="site-heading text-center">
         <h1>Heber’s Habitat</h1>
-        <span class="subheading">Personal Styling &amp; Favorite Movies</span>
+        <span class="subheading">Style, Books &amp; Movies</span>
       </div>
     </div>
   </header>
@@ -72,6 +86,369 @@
           <p class="meta">Presentation</p>
           <p>The condensed version, built as a slide deck.</p>
           <a href="style-presentation.html">View the presentation &rarr;</a>
+        </div>
+      </div>
+    </details>
+
+    <details id="bookshelf" class="portfolio-section">
+      <summary><h2>My Bookshelf</h2></summary>
+      <div class="section-body">
+        <p>Books I've read, by year.</p>
+        <h3 class="year">2026 <span>12 books</span></h3>
+        <div class="shelf">
+          <div class="book" data-title="Steelheart" data-author="Brandon Sanderson">
+            <div class="cover"><span>Steelheart</span></div>
+            <div class="book-info">
+              <h4>Steelheart</h4>
+              <p class="author">Brandon Sanderson</p>
+              <p>In a world where everyone with superpowers turned evil, a teen joins the rebels who hunt them, aiming for the one who killed his father.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Dragonwatch" data-author="Brandon Mull">
+            <div class="cover"><span>Dragonwatch 1–5</span></div>
+            <div class="book-info">
+              <h4>Dragonwatch 1–5</h4>
+              <p class="author">Brandon Mull</p>
+              <p>Kendra and Seth return to defend the magical preserves as dragons rise up against the sanctuaries that hold them.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Red Rising" data-author="Pierce Brown">
+            <div class="cover"><span>Red Rising</span></div>
+            <div class="book-info">
+              <h4>Red Rising</h4>
+              <p class="author">Pierce Brown</p>
+              <p>A miner from the lowest caste of a color-coded society on Mars is remade as one of the ruling Golds so he can destroy them from within.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Golden Son" data-author="Pierce Brown">
+            <div class="cover"><span>Golden Son</span></div>
+            <div class="book-info">
+              <h4>Golden Son</h4>
+              <p class="author">Pierce Brown</p>
+              <p>Darrow rises within Gold society as his rebellion and his loyalties grow more dangerous to balance.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Stranger in the Lifeboat" data-author="Mitch Albom">
+            <div class="cover"><span>The Stranger in the Lifeboat</span></div>
+            <div class="book-info">
+              <h4>The Stranger in the Lifeboat</h4>
+              <p class="author">Mitch Albom</p>
+              <p>Shipwreck survivors pull a quiet man from the sea who claims to be God, and the people in the lifeboat must decide whether to believe him.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Morning Star" data-author="Pierce Brown">
+            <div class="cover"><span>Morning Star</span></div>
+            <div class="book-info">
+              <h4>Morning Star</h4>
+              <p class="author">Pierce Brown</p>
+              <p>The Red Rising trilogy reaches its end as Darrow leads an all-out war against the Society.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Still Alice" data-author="Lisa Genova">
+            <div class="cover"><span>Still Alice</span></div>
+            <div class="book-info">
+              <h4>Still Alice</h4>
+              <p class="author">Lisa Genova</p>
+              <p>A Harvard linguistics professor is diagnosed with early-onset Alzheimer&#x27;s and tells the story from inside her changing mind.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Killer Angels" data-author="Michael Shaara">
+            <div class="cover"><span>The Killer Angels</span></div>
+            <div class="book-info">
+              <h4>The Killer Angels</h4>
+              <p class="author">Michael Shaara</p>
+              <p>The Battle of Gettysburg told through the generals and soldiers who fought it, from both sides.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Kite Runner" data-author="Khaled Hosseini">
+            <div class="cover"><span>The Kite Runner</span></div>
+            <div class="book-info">
+              <h4>The Kite Runner</h4>
+              <p class="author">Khaled Hosseini</p>
+              <p>A man returns to Afghanistan to atone for betraying his childhood friend decades earlier.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Five People You Meet in Heaven" data-author="Mitch Albom">
+            <div class="cover"><span>The Five People You Meet in Heaven</span></div>
+            <div class="book-info">
+              <h4>The Five People You Meet in Heaven</h4>
+              <p class="author">Mitch Albom</p>
+              <p>An amusement-park maintenance man dies and meets five people who explain how his life touched theirs.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Measure of a Man" data-author="Sidney Poitier">
+            <div class="cover"><span>The Measure of a Man</span></div>
+            <div class="book-info">
+              <h4>The Measure of a Man</h4>
+              <p class="author">Sidney Poitier</p>
+              <p>The actor&#x27;s spiritual autobiography, reflecting on the values that carried him from a poor childhood in the Bahamas to Hollywood.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Madonna in a Fur Coat" data-author="Sabahattin Ali">
+            <div class="cover"><span>Madonna in a Fur Coat</span></div>
+            <div class="book-info">
+              <h4>Madonna in a Fur Coat</h4>
+              <p class="author">Sabahattin Ali</p>
+              <p>A reserved Turkish clerk&#x27;s notebook reveals his doomed love affair with a German painter in 1920s Berlin.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="year">2025 <span>14 books</span></h3>
+        <div class="shelf">
+          <div class="book" data-title="Norwegian Wood" data-author="Haruki Murakami">
+            <div class="cover"><span>Norwegian Wood</span></div>
+            <div class="book-info">
+              <h4>Norwegian Wood</h4>
+              <p class="author">Haruki Murakami</p>
+              <p>A nostalgic coming-of-age story of love, loss and friendship among students in late-1960s Tokyo.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Three-Body Problem" data-author="Liu Cixin">
+            <div class="cover"><span>The Three-Body Problem</span></div>
+            <div class="book-info">
+              <h4>The Three-Body Problem</h4>
+              <p class="author">Liu Cixin</p>
+              <p>A secret signal sent during China&#x27;s Cultural Revolution draws the attention of an alien civilization, with consequences for all of humanity.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Into the Wild" data-author="Jon Krakauer">
+            <div class="cover"><span>Into the Wild</span></div>
+            <div class="book-info">
+              <h4>Into the Wild</h4>
+              <p class="author">Jon Krakauer</p>
+              <p>The story of Christopher McCandless, who gave away everything to wander America and died alone in the Alaskan wilderness.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Wednesday Letters" data-author="Jason F. Wright">
+            <div class="cover"><span>The Wednesday Letters</span></div>
+            <div class="book-info">
+              <h4>The Wednesday Letters</h4>
+              <p class="author">Jason F. Wright</p>
+              <p>After their parents die on the same night, three adult children find the letters their father wrote their mother every Wednesday of their marriage.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Dark Forest" data-author="Liu Cixin">
+            <div class="cover"><span>The Dark Forest</span></div>
+            <div class="book-info">
+              <h4>The Dark Forest</h4>
+              <p class="author">Liu Cixin</p>
+              <p>With an alien invasion centuries away, humanity bets its survival on four strategists whose plans must stay hidden even from their own side.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Drafter" data-author="Kim Harrison">
+            <div class="cover"><span>The Drafter</span></div>
+            <div class="book-info">
+              <h4>The Drafter</h4>
+              <p class="author">Kim Harrison</p>
+              <p>A government agent who can rewrite the last few seconds of time loses her memories with every jump, and starts to suspect her own handlers.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Wager" data-author="David Grann">
+            <div class="cover"><span>The Wager</span></div>
+            <div class="book-info">
+              <h4>The Wager</h4>
+              <p class="author">David Grann</p>
+              <p>The true story of an 18th-century British shipwreck, the survivors&#x27; mutiny and the dueling accounts they told back home.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Under the Banner of Heaven" data-author="Jon Krakauer">
+            <div class="cover"><span>Under the Banner of Heaven</span></div>
+            <div class="book-info">
+              <h4>Under the Banner of Heaven</h4>
+              <p class="author">Jon Krakauer</p>
+              <p>An investigation of a 1984 double murder by two fundamentalist brothers, woven with a history of Mormon fundamentalism.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Warbreaker" data-author="Brandon Sanderson">
+            <div class="cover"><span>Warbreaker</span></div>
+            <div class="book-info">
+              <h4>Warbreaker</h4>
+              <p class="author">Brandon Sanderson</p>
+              <p>Two princess sisters are drawn into a rival kingdom&#x27;s politics, where magic is fueled by color and breath.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Future Home of the Living God" data-author="Louise Erdrich">
+            <div class="cover"><span>Future Home of the Living God</span></div>
+            <div class="book-info">
+              <h4>Future Home of the Living God</h4>
+              <p class="author">Louise Erdrich</p>
+              <p>A pregnant Ojibwe woman tries to survive as evolution appears to run backward and the government begins detaining expectant mothers.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Alloy of Law" data-author="Brandon Sanderson">
+            <div class="cover"><span>The Alloy of Law</span></div>
+            <div class="book-info">
+              <h4>The Alloy of Law</h4>
+              <p class="author">Brandon Sanderson</p>
+              <p>Three hundred years after the original Mistborn trilogy, a lawman returns to a city of railroads and electric lights to stop a ring of thieves.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Cloud Cuckoo Land" data-author="Anthony Doerr">
+            <div class="cover"><span>Cloud Cuckoo Land</span></div>
+            <div class="book-info">
+              <h4>Cloud Cuckoo Land</h4>
+              <p class="author">Anthony Doerr</p>
+              <p>Five characters across centuries, from 15th-century Constantinople to a spaceship of the future, are connected by one ancient Greek story.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Colorless Tsukuru Tazaki and His Years of Pilgrimage" data-author="Haruki Murakami">
+            <div class="cover"><span>Colorless Tsukuru Tazaki and His Years of Pilgrimage</span></div>
+            <div class="book-info">
+              <h4>Colorless Tsukuru Tazaki and His Years of Pilgrimage</h4>
+              <p class="author">Haruki Murakami</p>
+              <p>A man sets out to learn why his four closest friends cut him off without explanation sixteen years ago.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Blink" data-author="Malcolm Gladwell">
+            <div class="cover"><span>Blink</span></div>
+            <div class="book-info">
+              <h4>Blink</h4>
+              <p class="author">Malcolm Gladwell</p>
+              <p>An exploration of snap judgments: when our first two seconds of thinking serve us well, and when they lead us astray.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="year">2024 <span>15 books</span></h3>
+        <div class="shelf">
+          <div class="book" data-title="The Midnight Library" data-author="Matt Haig">
+            <div class="cover"><span>The Midnight Library</span></div>
+            <div class="book-info">
+              <h4>The Midnight Library</h4>
+              <p class="author">Matt Haig</p>
+              <p>A woman at her lowest point finds a library between life and death where every book lets her try a different version of her life.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Extremely Loud &amp; Incredibly Close" data-author="Jonathan Safran Foer">
+            <div class="cover"><span>Extremely Loud &amp; Incredibly Close</span></div>
+            <div class="book-info">
+              <h4>Extremely Loud &amp; Incredibly Close</h4>
+              <p class="author">Jonathan Safran Foer</p>
+              <p>A precocious nine-year-old searches New York for the lock that fits a key left behind by his father, who died on 9/11.</p>
+            </div>
+          </div>
+          <div class="book" data-title="All the Light We Cannot See" data-author="Anthony Doerr">
+            <div class="cover"><span>All the Light We Cannot See</span></div>
+            <div class="book-info">
+              <h4>All the Light We Cannot See</h4>
+              <p class="author">Anthony Doerr</p>
+              <p>A blind French girl and a German orphan with a gift for radios move toward each other through the Second World War.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Alchemist" data-author="Paulo Coelho">
+            <div class="cover"><span>The Alchemist</span></div>
+            <div class="book-info">
+              <h4>The Alchemist</h4>
+              <p class="author">Paulo Coelho</p>
+              <p>An Andalusian shepherd boy crosses the desert in search of treasure and learns to follow his Personal Legend.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Into Thin Air" data-author="Jon Krakauer">
+            <div class="cover"><span>Into Thin Air</span></div>
+            <div class="book-info">
+              <h4>Into Thin Air</h4>
+              <p class="author">Jon Krakauer</p>
+              <p>A firsthand account of the 1996 Mount Everest disaster, written by a journalist who was on the mountain.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Cat&#x27;s Cradle" data-author="Kurt Vonnegut">
+            <div class="cover"><span>Cat&#x27;s Cradle</span></div>
+            <div class="book-info">
+              <h4>Cat&#x27;s Cradle</h4>
+              <p class="author">Kurt Vonnegut</p>
+              <p>A darkly funny satire about science, religion and the end of the world, built around a substance that can freeze all water on Earth.</p>
+            </div>
+          </div>
+          <div class="book" data-title="The Final Empire" data-author="Brandon Sanderson">
+            <div class="cover"><span>Mistborn Trilogy</span></div>
+            <div class="book-info">
+              <h4>Mistborn Trilogy</h4>
+              <p class="author">Brandon Sanderson</p>
+              <p>A street thief joins a crew planning to overthrow an immortal tyrant, using a magic system powered by swallowing metals.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Life of Pi" data-author="Yann Martel">
+            <div class="cover"><span>Life of Pi</span></div>
+            <div class="book-info">
+              <h4>Life of Pi</h4>
+              <p class="author">Yann Martel</p>
+              <p>A boy survives 227 days on a lifeboat in the Pacific with a Bengal tiger, then asks which version of his story you&#x27;d rather believe.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Killers of the Flower Moon" data-author="David Grann">
+            <div class="cover"><span>Killers of the Flower Moon</span></div>
+            <div class="book-info">
+              <h4>Killers of the Flower Moon</h4>
+              <p class="author">David Grann</p>
+              <p>The true story of the 1920s murders of Osage people for their oil wealth, and the investigation that helped shape the FBI.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Leviathan" data-author="Scott Westerfeld">
+            <div class="cover"><span>Leviathan</span></div>
+            <div class="book-info">
+              <h4>Leviathan</h4>
+              <p class="author">Scott Westerfeld</p>
+              <p>An alternate World War I where a runaway prince&#x27;s walking war machines clash with Britain&#x27;s living, fabricated beasts.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Breakfast of Champions" data-author="Kurt Vonnegut">
+            <div class="cover"><span>Breakfast of Champions</span></div>
+            <div class="book-info">
+              <h4>Breakfast of Champions</h4>
+              <p class="author">Kurt Vonnegut</p>
+              <p>A sci-fi writer and a car dealer losing his mind collide in Vonnegut&#x27;s absurd, doodle-filled satire of American life.</p>
+            </div>
+          </div>
+          <div class="book" data-title="All Systems Red" data-author="Martha Wells">
+            <div class="cover"><span>Murderbot Diaries 1–4</span></div>
+            <div class="book-info">
+              <h4>Murderbot Diaries 1–4</h4>
+              <p class="author">Martha Wells</p>
+              <p>A security android that has hacked its own controls would rather binge-watch shows than protect humans, but keeps doing it anyway.</p>
+            </div>
+          </div>
+          <div class="book" data-title="How to Know a Person" data-author="David Brooks">
+            <div class="cover"><span>How to Know a Person</span></div>
+            <div class="book-info">
+              <h4>How to Know a Person</h4>
+              <p class="author">David Brooks</p>
+              <p>A practical guide to the skill of truly seeing other people and making them feel seen.</p>
+            </div>
+          </div>
+          <div class="book" data-title="To Live" data-author="Yu Hua">
+            <div class="cover"><span>To Live</span></div>
+            <div class="book-info">
+              <h4>To Live</h4>
+              <p class="author">Yu Hua</p>
+              <p>A spoiled landlord&#x27;s son loses nearly everything through decades of upheaval in 20th-century China, and keeps on living.</p>
+            </div>
+          </div>
+          <div class="book" data-title="I&#x27;m Glad My Mom Died" data-author="Jennette McCurdy">
+            <div class="cover"><span>I&#x27;m Glad My Mom Died</span></div>
+            <div class="book-info">
+              <h4>I&#x27;m Glad My Mom Died</h4>
+              <p class="author">Jennette McCurdy</p>
+              <p>A former child star&#x27;s candid, darkly funny memoir about her controlling mother and the cost of fame.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="year">2023 <span>2 books</span></h3>
+        <div class="shelf">
+          <div class="book" data-title="The Book Thief" data-author="Markus Zusak">
+            <div class="cover"><span>The Book Thief</span></div>
+            <div class="book-info">
+              <h4>The Book Thief</h4>
+              <p class="author">Markus Zusak</p>
+              <p>Narrated by Death, it follows a girl in Nazi Germany who steals books and shares them with the people hiding and suffering around her.</p>
+            </div>
+          </div>
+          <div class="book" data-title="Educated" data-author="Tara Westover">
+            <div class="cover"><span>Educated</span></div>
+            <div class="book-info">
+              <h4>Educated</h4>
+              <p class="author">Tara Westover</p>
+              <p>A memoir of growing up in a survivalist family in rural Idaho and, without ever attending school, finding a way to a Cambridge PhD.</p>
+            </div>
+          </div>
         </div>
       </div>
     </details>
@@ -157,6 +534,38 @@
     }
     window.addEventListener("hashchange", openFromHash);
     openFromHash();
+  </script>
+  <script>
+    // Book covers from Open Library, looked up by title + author the first time the shelf opens
+    (function () {
+      var shelf = document.getElementById("bookshelf"), loaded = false;
+      function cache(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+      function show(el, id) {
+        var c = el.querySelector(".cover"), img = new Image();
+        img.alt = el.dataset.title + " cover"; img.loading = "lazy";
+        img.onload = function () { c.innerHTML = ""; c.classList.add("has-img"); c.appendChild(img); };
+        img.src = "https://covers.openlibrary.org/b/id/" + id + "-M.jpg";
+      }
+      function lookup(el) {
+        var key = "cover:" + el.dataset.title + "|" + el.dataset.author, hit = cache(key);
+        if (hit) { if (hit !== "none") show(el, hit); return Promise.resolve(); }
+        var url = "https://openlibrary.org/search.json?limit=5&fields=cover_i&title=" +
+                  encodeURIComponent(el.dataset.title) + "&author=" + encodeURIComponent(el.dataset.author);
+        return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+          var doc = (d.docs || []).find(function (x) { return x.cover_i; });
+          cache(key, doc ? String(doc.cover_i) : "none");
+          if (doc) show(el, doc.cover_i);
+        }).catch(function () {});
+      }
+      function loadAll() {
+        if (loaded) return; loaded = true;
+        var queue = Array.prototype.slice.call(shelf.querySelectorAll(".book"));
+        function worker() { var el = queue.shift(); return el ? lookup(el).then(worker) : null; }
+        for (var i = 0; i < 4; i++) worker();
+      }
+      shelf.addEventListener("toggle", function () { if (shelf.open) loadAll(); });
+      if (shelf.open) loadAll();
+    })();
   </script>
 </body>
 </html>
