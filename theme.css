@@ -67,3 +67,13 @@ footer, footer .text-muted { color: var(--offwhite) !important; }
 body, body *:not(svg):not(path) {
   font-family: 'Spectral', Georgia, serif !important;
 }
+
+/* Bold Spectral titles */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3,
+.navbar-brand, .portfolio-section summary h2 {
+  font-weight: 700 !important;
+}
+header.masthead .site-heading h1,
+article ~ h1, main > h1 {
+  font-weight: 800 !important;
+}
