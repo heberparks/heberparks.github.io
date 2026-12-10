@@ -94,7 +94,7 @@
       <summary><h2>My Bookshelf</h2></summary>
       <div class="section-body">
         <p>Books I've read, by year.</p>
-        <h3 class="year">2026 <span>12 books</span></h3>
+        <h3 class="year">2026 <span>16 books</span></h3>
         <div class="shelf">
           <div class="book" data-title="Steelheart" data-author="Brandon Sanderson">
             <div class="cover"><span>Steelheart</span></div>
@@ -104,7 +104,7 @@
               <p>In a world where everyone with superpowers turned evil, a teen joins the rebels who hunt them, aiming for the one who killed his father.</p>
             </div>
           </div>
-          <div class="book" data-title="Dragonwatch" data-author="Brandon Mull">
+          <div class="book" data-title="Dragonwatch" data-author="Brandon Mull" data-count="5">
             <div class="cover"><span>Dragonwatch 1–5</span></div>
             <div class="book-info">
               <h4>Dragonwatch 1–5</h4>
@@ -308,7 +308,7 @@
             </div>
           </div>
         </div>
-        <h3 class="year">2024 <span>15 books</span></h3>
+        <h3 class="year">2024 <span>20 books</span></h3>
         <div class="shelf">
           <div class="book" data-title="The Midnight Library" data-author="Matt Haig">
             <div class="cover"><span>The Midnight Library</span></div>
@@ -358,7 +358,7 @@
               <p>A darkly funny satire about science, religion and the end of the world, built around a substance that can freeze all water on Earth.</p>
             </div>
           </div>
-          <div class="book" data-title="The Final Empire" data-author="Brandon Sanderson">
+          <div class="book" data-title="The Final Empire" data-author="Brandon Sanderson" data-count="3">
             <div class="cover"><span>Mistborn Trilogy</span></div>
             <div class="book-info">
               <h4>Mistborn Trilogy</h4>
@@ -398,7 +398,7 @@
               <p>A sci-fi writer and a car dealer losing his mind collide in Vonnegut&#x27;s absurd, doodle-filled satire of American life.</p>
             </div>
           </div>
-          <div class="book" data-title="All Systems Red" data-author="Martha Wells">
+          <div class="book" data-title="All Systems Red" data-author="Martha Wells" data-count="4">
             <div class="cover"><span>Murderbot Diaries 1–4</span></div>
             <div class="book-info">
               <h4>Murderbot Diaries 1–4</h4>
@@ -536,26 +536,41 @@
     openFromHash();
   </script>
   <script>
-    // Book covers from Open Library, looked up by title + author the first time the shelf opens
+    // Book covers: Google Books first, Open Library as a fallback. Looked up the first time the shelf opens.
     (function () {
       var shelf = document.getElementById("bookshelf"), loaded = false;
       function cache(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-      function show(el, id) {
+      function show(el, src) {
         var c = el.querySelector(".cover"), img = new Image();
-        img.alt = el.dataset.title + " cover"; img.loading = "lazy";
-        img.onload = function () { c.innerHTML = ""; c.classList.add("has-img"); c.appendChild(img); };
-        img.src = "https://covers.openlibrary.org/b/id/" + id + "-M.jpg";
+        img.alt = el.dataset.title + " cover"; img.referrerPolicy = "no-referrer";
+        img.onload = function () { if (img.naturalWidth > 10) { c.innerHTML = ""; c.classList.add("has-img"); c.appendChild(img); } };
+        img.src = src;
+      }
+      function google(t, a) {
+        var q = "intitle:" + t + " inauthor:" + a;
+        return fetch("https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&q=" + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var v = (d.items || []).find(function (i) { return i.volumeInfo && i.volumeInfo.imageLinks; });
+            if (!v) return null;
+            var l = v.volumeInfo.imageLinks;
+            return (l.thumbnail || l.smallThumbnail).replace("http://", "https://").replace("&edge=curl", "");
+          });
+      }
+      function openlib(t, a) {
+        return fetch("https://openlibrary.org/search.json?limit=5&fields=cover_i&title=" + encodeURIComponent(t) + "&author=" + encodeURIComponent(a))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var doc = (d.docs || []).find(function (x) { return x.cover_i; });
+            return doc ? "https://covers.openlibrary.org/b/id/" + doc.cover_i + "-M.jpg" : null;
+          });
       }
       function lookup(el) {
-        var key = "cover:" + el.dataset.title + "|" + el.dataset.author, hit = cache(key);
-        if (hit) { if (hit !== "none") show(el, hit); return Promise.resolve(); }
-        var url = "https://openlibrary.org/search.json?limit=5&fields=cover_i&title=" +
-                  encodeURIComponent(el.dataset.title) + "&author=" + encodeURIComponent(el.dataset.author);
-        return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-          var doc = (d.docs || []).find(function (x) { return x.cover_i; });
-          cache(key, doc ? String(doc.cover_i) : "none");
-          if (doc) show(el, doc.cover_i);
-        }).catch(function () {});
+        var t = el.dataset.title, a = el.dataset.author, key = "bookcover2:" + t + "|" + a, hit = cache(key);
+        if (hit) { show(el, hit); return Promise.resolve(); }
+        return google(t, a).catch(function () { return null; })
+          .then(function (src) { return src || openlib(t, a).catch(function () { return null; }); })
+          .then(function (src) { if (src) { cache(key, src); show(el, src); } });
       }
       function loadAll() {
         if (loaded) return; loaded = true;
