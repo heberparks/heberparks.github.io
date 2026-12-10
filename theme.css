@@ -1,0 +1,62 @@
+/* Navy & off-white site theme. Loaded after styles.css so it overrides it. */
+:root {
+  --navy: #1b2a49;
+  --navy-dark: #111c33;
+  --navy-soft: #3d4f73;
+  --offwhite: #f7f4ec;
+  --offwhite-dark: #ebe6d9;
+}
+
+body {
+  background-color: var(--offwhite);
+  color: var(--navy);
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3 { color: var(--navy); }
+
+a { color: var(--navy); text-decoration-color: rgba(27, 42, 73, .35); }
+a:hover, a:focus { color: var(--navy-soft); }
+
+.text-muted { color: var(--navy-soft) !important; }
+
+/* Navbar */
+.navbar {
+  background-color: var(--navy) !important;
+  border-bottom: 1px solid var(--navy-dark);
+}
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-toggler {
+  color: var(--offwhite) !important;
+}
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover { color: #ffffff !important; opacity: .8; }
+.navbar .navbar-toggler { border-color: rgba(247, 244, 236, .4); }
+
+/* Hero image banner */
+header.masthead:before {
+  background-color: var(--navy);
+  opacity: .6;
+}
+header.masthead .container { position: relative; z-index: 1; }
+header.masthead .site-heading h1,
+header.masthead .site-heading .subheading,
+header.masthead .page-heading h1 {
+  color: var(--offwhite);
+}
+
+/* Portfolio sections */
+.portfolio-section,
+.portfolio-section:first-of-type { border-color: var(--navy) !important; }
+.portfolio-section summary::after { color: var(--navy); }
+.piece .meta { color: var(--navy-soft); }
+
+/* Article pages */
+article hr { border-color: var(--navy); opacity: .3; }
+
+/* Footer */
+footer {
+  background-color: var(--navy);
+  border-top: none !important;
+}
+footer, footer .text-muted { color: var(--offwhite) !important; }
