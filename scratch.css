@@ -1,12 +1,12 @@
 
 
 /* Import a modern font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 /* Global styles */
 body {
     background-color: #f7f4ec;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Spectral', Georgia, serif;
     color: #1b2a49;
     margin: 0;
     padding: 0;

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
 /* Navy & off-white site theme. Loaded after styles.css so it overrides it. */
 :root {
   --navy: #1b2a49;
@@ -60,3 +62,8 @@ footer {
   border-top: none !important;
 }
 footer, footer .text-muted { color: var(--offwhite) !important; }
+
+/* Site-wide font: Spectral */
+body, body *:not(svg):not(path) {
+  font-family: 'Spectral', Georgia, serif !important;
+}
