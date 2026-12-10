@@ -38,7 +38,7 @@ a:hover, a:focus { color: var(--navy-soft); }
 /* Hero image banner */
 header.masthead:before {
   background-color: var(--navy);
-  opacity: .6;
+  opacity: .45;
 }
 header.masthead .container { position: relative; z-index: 1; }
 header.masthead .site-heading h1,
