@@ -77,3 +77,7 @@ header.masthead .site-heading h1,
 article ~ h1, main > h1 {
   font-weight: 800 !important;
 }
+
+/* Footer links */
+footer a { color: var(--offwhite) !important; text-decoration-color: rgba(247,244,236,.45); }
+footer a:hover { opacity: .8; }
