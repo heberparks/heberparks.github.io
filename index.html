@@ -11,6 +11,23 @@
   <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" />
   <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+  <style>
+    .bio p { font-size: 1.15rem; line-height: 1.75; }
+    .bio { margin-bottom: 2.5rem; }
+    .portfolio-section { border-bottom: 2px solid #1b2a49; border-top: 2px solid #1b2a49; }
+    .portfolio-section summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+    .portfolio-section summary::-webkit-details-marker { display: none; }
+    .portfolio-section summary h2 { margin: 0; }
+    .portfolio-section summary::after { content: "+"; font-size: 2rem; font-weight: 300; line-height: 1; }
+    .portfolio-section[open] summary::after { content: "\2212"; }
+    .section-body { padding-bottom: 1.5rem; }
+    .resume h3 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: .06em; margin: 1.75rem 0 .6rem; padding-bottom: .25rem; border-bottom: 1px solid #ebe6d9; }
+    .r-row { display: flex; justify-content: space-between; gap: 1rem; margin-top: .4rem; }
+    .r-date { white-space: nowrap; color: #3d4f73; font-style: italic; }
+    .resume ul { margin: .2rem 0 .5rem; }
+    .r-contact, .r-note { color: #3d4f73; }
+    @media (max-width: 600px) { .r-row { flex-direction: column; gap: 0; } }
+  </style>
 </head>
 <body>
   <nav class="navbar navbar-expand-lg navbar-dark">
@@ -39,30 +56,61 @@
     </div>
   </header>
 
-  <main class="container py-5">
-    <section>
-      <h2>Education</h2>
-      <ul>
-        <li>BS in Communications, Public Relations Emphasis, BYU (Expected 2027)</li>
-        <li>Minor in Chinese</li>
-        <li>3.9 GPA</li>
-        <li>Mandarin & Cantonese Language Certification</li>
-        <li>Organ Mountain High School Graduate</li>
-      </ul>
-
-      <h2>Experience</h2>
-      <ul>
-        <li>English teacher in China 2019-2020</li>
-        <li>Chinese teacher for LDS Missionaries — 2024–Present</li>
-      </ul>
-
-      <h2>Passions</h2>
-      <ul>
-        <li>Cinema</li>
-        <li>Literature</li>
-        <li>The Great Outdoors</li>
-      </ul>
+  <main class="container py-5" style="max-width: 900px;">
+    <section class="bio">
+      <h2>About Me</h2>
+      <p>I'm Heber Parks, a student at Brigham Young University studying communications and Chinese. I grew up in Las Cruces, New Mexico, and have spent more than four years living in Chinese-speaking communities in mainland China, Hong Kong, Macao, Taiwan and New York City, where I came to speak both Mandarin and Cantonese. I've taught English to children in Beijing and Mandarin to missionaries at the Missionary Training Center, and I now serve as VP of Public Relations for BYU's Wind Competition Club. Outside of class, I write, make short films, shoot film photography, read constantly and help friends find a personal style that feels like their own.</p>
     </section>
+
+    <details id="resume" class="portfolio-section">
+      <summary><h2>Resume</h2></summary>
+      <div class="section-body resume">
+        <p class="r-contact">Provo, UT · <a href="mailto:heberparks@gmail.com">heberparks@gmail.com</a></p>
+
+        <h3>Education</h3>
+        <div class="r-row"><span><strong>Brigham Young University</strong></span><span class="r-date">Jan 2024 – Present</span></div>
+        <ul><li>Chinese Major (graduation planned 2027)</li><li>GPA: 3.86</li></ul>
+        <div class="r-row"><span><strong>National Chung Hsing University</strong></span><span class="r-date">Jun 2025 – Aug 2025</span></div>
+        <ul><li>Mandarin study in Taiwan (BYU affiliated)</li></ul>
+        <div class="r-row"><span><strong>Wenzao Ursuline University of Languages</strong></span><span class="r-date">Jul 2019 – Aug 2019</span></div>
+        <ul><li>Mandarin study in Taiwan (U.S. State Department NSLI-Y)</li></ul>
+        <div class="r-row"><span><strong>Oñate High School</strong> (Las Cruces, NM)</span><span class="r-date">Aug 2015 – May 2019</span></div>
+        <ul><li>Graduated May 2019</li><li>GPA: 4.46</li><li>Class rank: 2</li></ul>
+
+        <h3>Relevant Work Experience</h3>
+        <div class="r-row"><span>Missionary Training Center, Chinese Teacher</span><span class="r-date">Jun 2024 – May 2025</span></div>
+        <div class="r-row"><span>Beijing Sesame Street, English Teacher</span><span class="r-date">Aug 2019 – Feb 2020</span></div>
+        <div class="r-row"><span>Las Cruces Public Schools Superintendent’s Office, Intern</span><span class="r-date">Aug 2017 – May 2018</span></div>
+
+        <h3>Relevant Cultural Experience</h3>
+        <ul><li>Over four years living in Chinese communities in China, Hong Kong, Macao, Taiwan and New York City</li></ul>
+
+        <h3>Relevant Organizations</h3>
+        <div class="r-row"><span>BYU Wind Competition Club, VP of Public Relations</span><span class="r-date">Sept 2025 – Present</span></div>
+        <div class="r-row"><span>Gilman Taiwan Scholarship Recipient</span><span class="r-date">May 2025</span></div>
+        <div class="r-row"><span>Church of Jesus Christ of Latter-day Saints, Missionary</span><span class="r-date">Nov 2021 – Nov 2023</span></div>
+        <ul>
+          <li>Assistant to Angus Chan, Hong Kong Local and Mission President</li>
+          <li>6 months of office experience organizing, coordinating and event planning for over 100 missionaries and other interest groups in Mandarin, Cantonese and English</li>
+        </ul>
+        <div class="r-row"><span>Holloman Air Force Base Afghan Refugee Camp, Coordinator and Volunteer</span><span class="r-date">Aug 2021 – Oct 2021</span></div>
+        <div class="r-row"><span>National Security Language Initiative for Youth (Kaohsiung, Taiwan)</span><span class="r-date">Jul 2019 – Aug 2019</span></div>
+
+        <h3>Skills and Proficiencies</h3>
+        <ul>
+          <li>Strong understanding of and interest in Asian history and culture</li>
+          <li>Mandarin and Cantonese Chinese: advanced conversational fluency</li>
+          <li>Advanced writing skills (fiction, memoir, research)</li>
+          <li>Avid reader and critical thinker</li>
+          <li>Proficient in film and video editing, including Final Cut Pro X</li>
+          <li>Proficient in Microsoft Word, PowerPoint and Excel</li>
+          <li>People, team-building and public speaking skills</li>
+          <li>Focused and quick learner</li>
+        </ul>
+
+        <p class="r-note">References available upon request.</p>
+      </div>
+    </details>
   </main>
 
   <footer class="text-center py-4 border-top">
